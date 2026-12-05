@@ -1,46 +1,17 @@
-# 日向坂RPG 依存ゼロ静的プロトタイプ
+# 日向坂ゲーム・プロトタイプ
 
-外部ライブラリなし・npm依存なしで動く、静的プロトタイプです。
+複数の独立したブラウザゲームを収録しています。
 
-## ファイル構成
+| ゲーム | 起動ページ | 開発資料 |
+|---|---|---|
+| 日向坂サクセス LOOP | [ルート](https://jariverism.github.io/hinata-rpg-prototype/) | ルートのHTML/JS |
+| 日向三國志 ROGUE | [ROGUE](https://jariverism.github.io/hinata-rpg-prototype/sangokushi/rogue/) | [仕様・テスト](sangokushi/rogue/README.md) |
+| 日向三國志 本編 | [本編](https://jariverism.github.io/hinata-rpg-prototype/sangokushi/v24/) | [資産管理](sangokushi/PROJECT.md) |
+| 日向戦記 | [日向戦記](https://jariverism.github.io/hinata-rpg-prototype/hinata-senki/) | [README](hinata-senki/README.md) |
+| 日向坂クエスト0 | [クエスト0](https://jariverism.github.io/hinata-rpg-prototype/hinata-quest-zero/) | [README](hinata-quest-zero/README.md) |
 
-- `index.html`
-- `style.css`
-- `script.js`
+ゲームごとに保存データを管理します。三國志本編とROGUEは実装を共有するため、両方の回帰テストを確認してください。
 
-## 実装範囲
-
-- タイトル画面
-- 日向城ハブ（矢印移動 + Spaceインタラクト）
-- 会話UI
-- 宴シーン
-- 宴の5択
-  - 戦利品を調べる
-  - レイと話す
-  - コノカと話す
-  - スズカと話す
-  - 宴をもう少し見る
-- LocalStorageセーブ（キー: `hinata-rpg-proto-save`）
-
-## 起動方法
-
-`index.html` をブラウザでそのまま開いて実行できます。
-
-## セーブ仕様
-
-保存対象:
-- `location`
-- `objective`
-- `party`
-- `facilities`
-- `importantFlags`
-- `topics`
-- `dialogLog`
-
-## 参照資料について
-
-以下の資料を参照対象とします。
-- `01_日向坂RPG_常時参照用まとめ_v7.docx`
-- `02_日向坂RPG_現在の進行状況.docx`
-- `03_日向坂RPG_ステート管理.docx`
-- `原本_002_日向坂RPG_南の音楽家の村まで.docx`
+## 開発
+静的HTTPサーバーから各 index.html を開いて検証します。三國志とROGUEのテストは .github/workflows 内の回帰ワークフローを参照。
+日向坂クエスト0の npm テストは同ディレクトリで実行します。

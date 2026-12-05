@@ -24,9 +24,10 @@ function hasTrait(o,id){return (o?.rogueTraits||[]).some(x=>traitId(x)===id)}
 function own(){const base=window.HINATA_CANONICAL_STATS||{};return (state?.officers||[]).filter(o=>o.force==='日向軍'&&base[o.name]&&!['死亡','捕虜'].includes(o.status))}
 function officer(name){return own().find(o=>o.name===name)||null}
 function addTrait(o,t,source){if(!o||!t||hasTrait(o,t.id))return false;o.rogueTraits=Array.isArray(o.rogueTraits)?o.rogueTraits:[];o.rogueTraits.push({id:t.id,name:t.name,desc:t.desc,source});return true}
-function finishTraitReward(){if(state?.rogue)state.rogue.rewardOpen=false;closeModal();render();setTimeout(()=>{try{window.pumpRewards?.()}catch(e){}},90)}
+function finishTraitReward(){if(state?.rogue){if(window.HINATA_ROGUE_REWARD_API)window.HINATA_ROGUE_REWARD_API.complete();else state.rogue.rewardOpen=false}closeModal();render();setTimeout(()=>{try{window.pumpRewards?.()}catch(e){}},90)}
 function chooseTraitTarget(source,t){
- const xs=own();showModal(`<h2>秘伝「${t.name}」を誰に継承する？</h2><p><small>${t.desc}</small></p><div class="choice-list v10-trait-targets">${xs.map(o=>`<button data-v10-trait-target="${o.name}" ${hasTrait(o,t.id)?'disabled':''}><b>${o.name}</b>${hasTrait(o,t.id)?'　【取得済み】':''}<br><small>${(o.rogueTraits||[]).map(x=>x.name||TRAITS[traitId(x)]?.name).filter(Boolean).join('・')||'秘伝なし'}</small></button>`).join('')}</div><button data-close>戻る</button>`);
+ const xs=own();showModal(`<h2>秘伝「${t.name}」を誰に継承する？</h2><p><small>${t.desc}</small></p><div class="choice-list v10-trait-targets">${xs.map(o=>`<button data-v10-trait-target="${o.name}" ${hasTrait(o,t.id)?'disabled':''}><b>${o.name}</b>${hasTrait(o,t.id)?'　【取得済み】':''}<br><small>${(o.rogueTraits||[]).map(x=>x.name||TRAITS[traitId(x)]?.name).filter(Boolean).join('・')||'秘伝なし'}</small></button>`).join('')}</div><button data-rogue-reward-back>戻る</button>`);
+ modalCard.querySelector('[data-rogue-reward-back]').onclick=()=>window.HINATA_ROGUE_REWARD_API?.reopen();
  modalCard.querySelectorAll('[data-v10-trait-target]').forEach(btn=>btn.onclick=()=>{const o=officer(btn.dataset.v10TraitTarget);if(!o||!addTrait(o,t,source))return;log(`${source}の秘伝「${t.name}」を${o.name}が継承した。`);finishTraitReward()});
 }
 function injectSecretChoice(html){

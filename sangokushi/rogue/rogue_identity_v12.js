@@ -15,6 +15,7 @@ function homeForRepair(preferred){
 function removeBadRewards(names){
  const r=state?.rogue;if(!r)return 0;const set=new Set(names.map(norm));let removed=0;
  if(Array.isArray(r.rewardQueue)){const before=r.rewardQueue.length;r.rewardQueue=r.rewardQueue.filter(x=>!(x?.type==='officer'&&set.has(norm(x?.officer?.name))));removed+=before-r.rewardQueue.length}
+ if(r.activeReward?.type==='officer'&&set.has(norm(r.activeReward.officer?.name))){r.activeReward=null;r.rewardOpen=false;removed++}
  return removed;
 }
 function repairMisclassified(preferredCity=''){
