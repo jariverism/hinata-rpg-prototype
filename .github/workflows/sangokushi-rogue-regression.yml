@@ -49,6 +49,8 @@ jobs:
         run: node sangokushi/rogue/tests/endless_v15_test.cjs
       - name: Reward persistence and victory regression
         run: node sangokushi/rogue/tests/stability_v16_test.cjs
+      - name: Command report and monthly dispatch regression
+        run: node sangokushi/rogue/tests/report_v17_test.cjs
       - name: Shared fixed table regression
         run: node sangokushi/v24/tests/hinata_fixed_stats_test.cjs
       - name: Start-city guard regression
@@ -70,13 +72,13 @@ jobs:
           grep -q 'rogue_fix_v11.js?v=16.1' sangokushi/rogue/index.html
           grep -q 'rogue_identity_v12.js?v=16.1' sangokushi/rogue/index.html
           grep -q 'rogue_capture_guard_v13.js?v=16.1' sangokushi/rogue/index.html
-          grep -q 'rogue_endless_v15.js?v=16.1' sangokushi/rogue/index.html
+          grep -q 'rogue_endless_v15.js?v=17' sangokushi/rogue/index.html
           ! grep -q 'rogue_endless_v14.js?v=14' sangokushi/rogue/index.html
           grep -q '../v24/v24_74_hinata_fixed_stats.js?v=8' sangokushi/rogue/index.html
           ! grep -q 'rogue_stat_guard.js' sangokushi/rogue/index.html
           ! grep -q 'rogue_stat_engine.js?v=' sangokushi/rogue/index.html
           grep -q '../v24/v24_73_pressure.js?v=8' sangokushi/rogue/index.html
-          grep -q 'Prototype 0.16.1' sangokushi/rogue/index.html
+          grep -q 'Prototype 0.17' sangokushi/rogue/index.html
           grep -q 'rogue.css?v=16.1' sangokushi/rogue/index.html
           grep -q 'no-store, no-cache' sangokushi/rogue/index.html
           grep -q '日向三國志 ROGUE' sangokushi/rogue/index.html

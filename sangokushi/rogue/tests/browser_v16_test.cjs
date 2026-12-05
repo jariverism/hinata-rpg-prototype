@@ -23,14 +23,14 @@ async function run(engine,name,url){
   const endless=page.locator('[data-v15-mode="endless"]');
   await endless.waitFor();
   await page.waitForTimeout(250);
-  assert.equal(await page.locator('header h1 small').textContent(),'Prototype 0.16.1','legacy patch must not overwrite release label');
+  assert.equal(await page.locator('header h1 small').textContent(),'Prototype 0.17','legacy patch must not overwrite release label');
   assert(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight),'mobile start must be scrollable');
   await endless.tap();
   const start=page.locator('[data-rogue-start]').last();
   await start.scrollIntoViewIfNeeded();await start.tap();
   await page.locator('.v15-mode-badge').waitFor();
   assert.match(await page.locator('.v15-mode-badge').textContent(),/無期限/);
-  assert.equal(await page.locator('header h1 small').textContent(),'Prototype 0.16.1');
+  assert.equal(await page.locator('header h1 small').textContent(),'Prototype 0.17');
   assert.match(await page.locator('.rogue-runbox').textContent(),/経過/);
   const reward=page.locator('[data-rogue-up]');
   await reward.first().waitFor();
@@ -64,6 +64,14 @@ async function run(engine,name,url){
   await page.locator('.v15-convert-endless').click();
   await page.locator('.v16-finish-endless').waitFor();
   assert.equal(await page.evaluate(()=>state.rogue.mode),'endless');
+  const priorTurn=await page.evaluate(()=>state.turn);
+  await page.evaluate(()=>window.endMonth());
+  await page.locator('.r17-overlay[data-report-kind="month"]').waitFor();
+  await page.locator('.r17-continue').waitFor();
+  assert.match(await page.locator('.r17-results').textContent(),/他国の動き/);
+  assert.equal(await page.evaluate(()=>state.turn),priorTurn+1);
+  await page.locator('.r17-continue').click();
+  assert.equal(await page.locator('.r17-overlay').count(),0);
   assert.deepEqual(errors,[],name+' uncaught browser errors');
   console.log(name+' ROGUE v0.16 mobile entry/reward/settlement smoke: PASS');
  }finally{await browser.close()}

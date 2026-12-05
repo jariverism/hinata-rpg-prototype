@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const ctx={module:{exports:{}}};vm.runInNewContext(fs.readFileSync('sangokushi/rogue/rogue_report_v17.js','utf8'),ctx);const R=ctx.module.exports;
+const state={turn:1,year:190,month:1,selected:'洛陽',cities:{洛陽:{force:'日向軍',gold:100,food:100,troops:200,farm:10},鄴:{force:'曹操',gold:200}},officers:[{name:'未来虹',force:'日向軍',city:'洛陽',acted:0}],logs:['旧記録'],aiNews:[]};
+const a=R.snapshot(state);state.cities.洛陽.farm+=8;state.cities.洛陽.food+=150;state.officers[0].acted=1;state.logs.unshift('【190年1月】未来虹：農業開発を完了');const b=R.snapshot(state),r=R.commandReport(a,b,'farm');
+assert.equal(r.title,'農業の結果');assert.equal(r.rows.find(x=>x.field==='農業').delta,8);assert.equal(r.rows.find(x=>x.field==='兵糧').delta,150);assert.equal(r.actors[0],'未来虹');assert.equal(r.messages[0],'未来虹：農業開発を完了');assert.equal(R.commandReport(b,b),null);
+state.turn=2;state.month=2;state.cities.洛陽.gold+=50;state.aiNews=Array.from({length:6},(_,i)=>({turn:2,text:'敵軍ニュース'+i,important:i===5}));const month=R.monthReport(b,R.snapshot(state));assert.equal(month.topics.length,4);assert.equal(month.omitted,2);assert.equal(month.topics[0].message,'敵軍ニュース5');assert.equal(month.rows[0].delta,50);assert.equal(month.title,'190年2月');
+assert.equal(R.monthReport(b,{...b,turn:2,month:2}).topics.length,0);console.log('ROGUE v0.17 command result and monthly dispatch: PASS');
