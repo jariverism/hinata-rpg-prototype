@@ -26,9 +26,10 @@ function playerHinata(){return (state?.officers||[]).filter(o=>o.force==='日向
 function statLabel(k){return{lead:'統率',war:'武力',int:'知力',pol:'政治',cha:'魅力'}[k]||k}
 function strongestStat(o){return window.HINATA_ROGUE_RULES?.strongestStat?.(o)||['lead','war','int','pol','cha'].sort((a,b)=>(Number(o?.[b])||0)-(Number(o?.[a])||0))[0]||'war'}
 function gearFor(o){return window.HINATA_ROGUE_RULES?.gearFor?.(o)||{name:`${o.name}の佩`,stat:strongestStat(o),amount:6,desc:'能力＋6'}}
-function finishReward(){if(state?.rogue)state.rogue.rewardOpen=false;closeModal();render();setTimeout(()=>{try{window.pumpRewards?.()}catch(e){}},80)}
+function finishReward(){if(state?.rogue){if(window.HINATA_ROGUE_REWARD_API)window.HINATA_ROGUE_REWARD_API.complete();else state.rogue.rewardOpen=false}closeModal();render();setTimeout(()=>{try{window.pumpRewards?.()}catch(e){}},80)}
 function chooseMember(title,cb){
- const xs=playerHinata();showModal(`<h2>${title}</h2><div class="choice-list">${xs.map(o=>`<button data-v11-member="${o.name}"><b>${o.name}</b> 統${o.lead} 武${o.war} 知${o.int} 政${o.pol} 魅${o.cha}${o.rogueEquip?`<br><small>装備：${o.rogueEquip.name}</small>`:''}</button>`).join('')}</div><button data-close>閉じる</button>`);
+ const xs=playerHinata();showModal(`<h2>${title}</h2><div class="choice-list">${xs.map(o=>`<button data-v11-member="${o.name}"><b>${o.name}</b> 統${o.lead} 武${o.war} 知${o.int} 政${o.pol} 魅${o.cha}${o.rogueEquip?`<br><small>装備：${o.rogueEquip.name}</small>`:''}</button>`).join('')}</div><button data-rogue-reward-back>戻る</button>`);
+ modalCard.querySelector('[data-rogue-reward-back]').onclick=()=>window.HINATA_ROGUE_REWARD_API?.reopen();
  modalCard.querySelectorAll('[data-v11-member]').forEach(b=>b.onclick=()=>{const o=xs.find(x=>x.name===b.dataset.v11Member);if(o)cb(o)});
 }
 function showConversion(snap){
@@ -44,7 +45,7 @@ function showConversion(snap){
 }
 function retireHistorical(t){
  const snap={name:t.name,lead:t.lead,war:t.war,int:t.int,pol:t.pol,cha:t.cha};
- t.force='退場';t.status='戦利品';t.city='';t.loy=0;if(state?.rogue)state.rogue.converted=(Number(state.rogue.converted)||0)+1;log(`${t.name}は調略成功後、日向軍の恒久配下にはならず戦利品となった。`);showConversion(snap);
+ t.force='退場';t.status='戦利品';t.city='';t.loy=0;if(state?.rogue)state.rogue.converted=(Number(state.rogue.converted)||0)+1;log(`${t.name}は調略成功後、日向軍の恒久配下にはならず戦利品となった。`);if(window.HINATA_ROGUE_REWARD_API){window.HINATA_ROGUE_REWARD_API.enqueue({type:'officer',source:'hire',officer:snap});render()}else showConversion(snap);
 }
 function rogueHireV11(actor){
  const ts=candidatePool();if(!ts.length)return alert('登用・調略できる武将がいません。');
@@ -98,7 +99,7 @@ const prevBeginBattle=window.beginBattle;
 if(typeof prevBeginBattle==='function')window.beginBattle=function(){const r=prevBeginBattle.apply(this,arguments);if(state?.rogue&&state?.battle){stripAutomaticClones(state.battle);setTimeout(()=>{try{window.render()}catch(e){}},0)}return r};
 
 function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent='Prototype 0.11';const b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent='能力Engine v8 / 共通助言・秘伝 v11'}
-window.HINATA_ROGUE_FIX_V11_API={successChance,rollRecruit,sharedAdvice,stripAutomaticClones,spawnClone,freeCloneCell};
+window.HINATA_ROGUE_FIX_V11_API={successChance,rollRecruit,sharedAdvice,stripAutomaticClones,spawnClone,freeCloneCell,showConversion};
 if(typeof document==='undefined')return;
 window.hire=rogueHireV11;
 const prevRender=window.render;
