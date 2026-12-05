@@ -18,7 +18,8 @@ function queueEndlessGrowth(){
  if(!isEndlessState()||!nextEndlessGrowthTurn(state.turn))return false;
  state.rogue.rewardQueue=Array.isArray(state.rogue.rewardQueue)?state.rogue.rewardQueue:[];
  const reason=`無期限・${state.turn}か月目の成長機会`;
- if(state.rogue.rewardQueue.some(x=>x?.type==='upgrade'&&x?.reason===reason))return false;
+ if(state.rogue.endlessGrowthTurn===state.turn||state.rogue.activeReward?.reason===reason||state.rogue.rewardQueue.some(x=>x?.type==='upgrade'&&x?.reason===reason))return false;
+ state.rogue.endlessGrowthTurn=state.turn;
  state.rogue.rewardQueue.push({type:'upgrade',reason});
  if(typeof log==='function')log(`${state.turn}か月目の長期戦成長機会を得た。`);
  return true;
@@ -49,7 +50,7 @@ function setTextIfChanged(el,text){if(el&&el.textContent!==text)el.textContent=t
 function refreshStartModeUI(){
  if(typeof document==='undefined'||state)return;
  const root=document.querySelector('.rogue-start');if(!root)return;
- root.classList.add('v15-scroll-start');
+ root.classList.add('v15-scroll-start');document.documentElement.classList.add('rogue-start-active');document.body.classList.add('rogue-start-active');
  let box=root.querySelector('.v15-mode-box');
  if(!box){
   const opts=root.querySelector('.rogue-city-options');if(!opts)return;
@@ -82,7 +83,7 @@ const previousRender=window.render;
 if(typeof previousRender==='function')window.render=function(){
  if(state?.rogue&&!state.rogue.mode)state.rogue.mode=MODE_STANDARD;
  const r=previousRender.apply(this,arguments);
- if(state?.rogue){stripFinalBossArtifacts();setTimeout(decorateRunUI,0);setTimeout(decorateRunUI,200)}else setTimeout(refreshStartModeUI,0);
+ if(state?.rogue){if(typeof document!=='undefined'){document.documentElement.classList.remove('rogue-start-active');document.body.classList.remove('rogue-start-active')}stripFinalBossArtifacts();setTimeout(decorateRunUI,0);setTimeout(decorateRunUI,200)}else setTimeout(refreshStartModeUI,0);
  return r;
 };
 window.HINATA_ROGUE_ENDLESS_V15_API={MODE_STANDARD,MODE_ENDLESS,isEndlessState,setRunMode,nextEndlessGrowthTurn,queueEndlessGrowth,stripFinalBossArtifacts,refreshStartModeUI,decorateRunUI,getPendingMode:()=>pendingMode};
@@ -95,7 +96,7 @@ document.addEventListener('click',e=>{
 },true);
 const style=document.createElement('style');style.textContent=`
 .v15-mode-box{margin:12px 0 8px;padding:10px;border:1px solid #806126;background:#17110a}.v15-mode-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v15-mode-buttons button{text-align:left;min-height:78px}.v15-mode-buttons button small{display:block;margin-top:5px;line-height:1.4}.v15-mode-buttons button.selected{outline:2px solid #e0b24f;background:linear-gradient(#60451f,#392710)}.v15-mode-note{margin:8px 2px 0;font-size:11px;color:#d9c6a0}.v15-mode-badge{display:inline-block;margin:4px 0 8px;padding:4px 8px;border:1px solid #9f7b35;border-radius:999px;color:#f0d28a;font-size:11px}.v15-convert-endless,.v16-finish-endless{width:100%;margin-top:10px}
-html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}#app{height:auto!important;min-height:100dvh!important;overflow:visible!important;padding-bottom:calc(240px + env(safe-area-inset-bottom))!important}.rogue-start.v15-scroll-start{height:auto!important;min-height:max-content!important;max-height:none!important;overflow:visible!important;align-items:start!important;padding-bottom:calc(180px + env(safe-area-inset-bottom))!important;touch-action:pan-y!important}.rogue-start.v15-scroll-start>.panel{height:auto!important;max-height:none!important;overflow:visible!important;min-width:0!important}
+html.rogue-start-active,body.rogue-start-active{height:auto!important;min-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}body.rogue-start-active #app{height:auto!important;min-height:100dvh!important;overflow:visible!important;padding-bottom:calc(240px + env(safe-area-inset-bottom))!important}.rogue-start.v15-scroll-start{height:auto!important;min-height:max-content!important;max-height:none!important;overflow:visible!important;align-items:start!important;padding-bottom:calc(180px + env(safe-area-inset-bottom))!important;touch-action:pan-y!important}.rogue-start.v15-scroll-start>.panel{height:auto!important;max-height:none!important;overflow:visible!important;min-width:0!important}
 @media(max-width:800px){.rogue-start.v15-scroll-start{display:flex!important;flex-direction:column!important;width:100%!important}.rogue-start.v15-scroll-start>.panel{width:100%!important}.v15-mode-buttons{grid-template-columns:1fr}}
 `;document.head.appendChild(style);
 setTimeout(()=>{refreshStartModeUI();decorateRunUI()},0);

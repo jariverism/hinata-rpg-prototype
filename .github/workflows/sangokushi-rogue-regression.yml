@@ -53,6 +53,12 @@ jobs:
         run: node sangokushi/v24/tests/hinata_fixed_stats_test.cjs
       - name: Start-city guard regression
         run: grep -q 'rogue_start_fix.js?v=4' sangokushi/rogue/index.html
+      - name: Install browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rogue-browser" --no-package-lock playwright@1.51.1
+          "$RUNNER_TEMP/rogue-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Browser integration smoke (Chromium and WebKit)
+        run: NODE_PATH="$RUNNER_TEMP/rogue-browser/node_modules" node sangokushi/rogue/tests/browser_v16_test.cjs
       - name: Entry point references
         run: |
           grep -q 'rogue.js?v=16' sangokushi/rogue/index.html
