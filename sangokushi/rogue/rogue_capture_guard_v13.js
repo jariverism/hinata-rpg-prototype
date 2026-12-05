@@ -42,7 +42,7 @@ if(typeof prevEnd==='function')window.endBattle=function(win,retreat){
  const changed=win&&state?.rogue&&b?suppressIneligible(b):[];
  try{return prevEnd.apply(this,arguments)}finally{restoreSuppressed(changed)}
 };
-function mark(){const s=document.querySelector?.('header h1 small');if(s)s.textContent='Prototype 0.13';const b=document.getElementById?.('rogueStatEngineBadge');if(b)b.textContent='能力Engine v8 / 捕縛整合 v13'}
+function mark(){const s=document.querySelector?.('header h1 small');if(s)s.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.13';const b=document.getElementById?.('rogueStatEngineBadge');if(b)b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v8 / 捕縛整合 v13'}
 setTimeout(mark,0);
 window.HINATA_ROGUE_CAPTURE_V13_API={recordBaseline,suppressionReason,suppressIneligible,restoreSuppressed,norm};
 })();

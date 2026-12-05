@@ -22,12 +22,15 @@ async function run(engine,name,url){
   await page.goto(url,{waitUntil:'load'});
   const endless=page.locator('[data-v15-mode="endless"]');
   await endless.waitFor();
+  await page.waitForTimeout(250);
+  assert.equal(await page.locator('header h1 small').textContent(),'Prototype 0.16.1','legacy patch must not overwrite release label');
   assert(await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight),'mobile start must be scrollable');
   await endless.tap();
   const start=page.locator('[data-rogue-start]').last();
   await start.scrollIntoViewIfNeeded();await start.tap();
   await page.locator('.v15-mode-badge').waitFor();
   assert.match(await page.locator('.v15-mode-badge').textContent(),/無期限/);
+  assert.equal(await page.locator('header h1 small').textContent(),'Prototype 0.16.1');
   assert.match(await page.locator('.rogue-runbox').textContent(),/経過/);
   const reward=page.locator('[data-rogue-up]');
   await reward.first().waitFor();

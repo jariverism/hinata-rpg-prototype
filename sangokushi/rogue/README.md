@@ -1,4 +1,4 @@
-# 日向三國志 ROGUE — Prototype 0.16
+# 日向三國志 ROGUE — Prototype 0.16.1
 
 [プレイ](https://jariverism.github.io/hinata-rpg-prototype/sangokushi/rogue/)
 

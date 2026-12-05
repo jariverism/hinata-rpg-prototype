@@ -31,7 +31,7 @@ function stripFinalBossArtifacts(){
 }
 const previousShowModal=window.showModal;
 if(typeof previousShowModal==='function')window.showModal=function(html){
- if(isEndlessState()&&/最終決戦/.test(String(html||'')))return;
+ if(isEndlessState()&&/<h2>\s*最終決戦[：:]/.test(String(html||'')))return;
  return previousShowModal.apply(this,arguments);
 };
 const previousEndMonth=window.endMonth;
@@ -50,6 +50,7 @@ function setTextIfChanged(el,text){if(el&&el.textContent!==text)el.textContent=t
 function refreshStartModeUI(){
  if(typeof document==='undefined'||state)return;
  const root=document.querySelector('.rogue-start');if(!root)return;
+ setTextIfChanged(document.querySelector('header h1 small'),'Prototype 0.16.1');
  root.classList.add('v15-scroll-start');document.documentElement.classList.add('rogue-start-active');document.body.classList.add('rogue-start-active');
  let box=root.querySelector('.v15-mode-box');
  if(!box){
@@ -65,7 +66,7 @@ function refreshStartModeUI(){
 }
 function decorateRunUI(){
  if(typeof document==='undefined'||!state?.rogue||state.rogue.ended)return;
- setTextIfChanged(document.querySelector('header h1 small'),'Prototype 0.16');
+ setTextIfChanged(document.querySelector('header h1 small'),'Prototype 0.16.1');
  setTextIfChanged(document.querySelector('header p'),isEndlessState()?'終期なし。勢力を広げ、好きなだけ戦い続けろ':'十二か月でビルドを完成させ、最後の決戦を制せ');
  const panel=document.querySelector('.rogue-panel');if(!panel)return;
  let badge=panel.querySelector('.v15-mode-badge');if(!badge){badge=document.createElement('div');badge.className='v15-mode-badge';panel.querySelector('.title')?.insertAdjacentElement('afterend',badge)}

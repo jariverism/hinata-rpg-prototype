@@ -101,7 +101,7 @@ function decorate(){
   const d=document.createElement('div');d.className='rogue-stat-detail';d.textContent=`基礎→現在：統${e.base.lead}→${e.out.lead} 武${e.base.war}→${e.out.war} 知${e.base.int}→${e.out.int} 政${e.base.pol}→${e.out.pol} 魅${e.base.cha}→${e.out.cha}`;host.appendChild(d);
  }
 }
-function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent='Prototype 0.7';let b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent='能力Engine v7'}
+function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.7';let b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v7'}
 function settle(){if(!isRogue())return;normalizeOwn();decorate();mark()}
 window.render=function(){const r=prevRender.apply(this,arguments);if(isRogue()){captureAllBases();normalizeOwn();decorate();mark();setTimeout(settle,0);setTimeout(settle,60)}return r};
 window.beginBattle=function(){if(isRogue())normalizeOwn();const r=prevBeginBattle.apply(this,arguments);if(isRogue()&&state?.battle){normalizeOwn();for(const u of state.battle.units||[]){if(u.side!=='player'||!isHinata(u.name))continue;const o=(state.officers||[]).find(x=>x.name===u.name&&x.force==='日向軍');if(!o)continue;for(const k of ['lead','war','int'])u[k]=Number(o[k])||0}}return r};

@@ -64,7 +64,7 @@ if(typeof prevShowModal==='function')window.showModal=function(html){
  }
  return prevShowModal.apply(this,arguments);
 };
-function mark(){const s=document.querySelector?.('header h1 small');if(s)s.textContent='Prototype 0.12';const b=document.getElementById?.('rogueStatEngineBadge');if(b)b.textContent='能力Engine v8 / 共通名簿 v12'}
+function mark(){const s=document.querySelector?.('header h1 small');if(s)s.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.12';const b=document.getElementById?.('rogueStatEngineBadge');if(b)b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v8 / 共通名簿 v12'}
 function loadCaptureV13(){
  if(typeof document==='undefined'||window.HINATA_ROGUE_CAPTURE_V13)return;
  if(document.querySelector?.('script[data-rogue-capture-v13]'))return;

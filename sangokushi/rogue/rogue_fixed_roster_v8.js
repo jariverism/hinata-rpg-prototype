@@ -31,7 +31,7 @@ function rewriteCards(){
   const detail=el.querySelector('.rogue-stat-detail');if(detail){const b=BASE[name];detail.textContent=`基礎→現在：統${b.lead}→${o.lead} 武${b.war}→${o.war} 知${b.int}→${o.int} 政${b.pol}→${o.pol} 魅${b.cha}→${o.cha}`}
  }
 }
-function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent='Prototype 0.8';let b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent='能力Engine v8'}
+function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.8';let b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v8'}
 const prevRender=window.render;
 window.render=function(){if(isRogue())normalize();const r=prevRender.apply(this,arguments);if(isRogue()){normalize();rewriteCards();mark();setTimeout(()=>{normalize();rewriteCards();mark()},0)}return r};
 const prevBeginBattle=window.beginBattle;

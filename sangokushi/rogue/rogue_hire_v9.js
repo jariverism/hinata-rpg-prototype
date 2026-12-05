@@ -74,7 +74,7 @@ window.HINATA_ROGUE_HIRE_V9_API={candidatePool,successChance,rollRecruit,adviceF
 if(typeof document==='undefined')return;
 window.hire=rogueHire;
 const prevRender=window.render;
-function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent='Prototype 0.10';const b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent='能力Engine v8 / 登用v10'}
+function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.10';const b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v8 / 登用v10'}
 window.render=function(){const r=prevRender.apply(this,arguments);mark();setTimeout(mark,80);return r};setTimeout(mark,0);
 const style=document.createElement('style');style.textContent='.v9-hire-list button{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;text-align:left}.v9-advice{color:#f1cf7a}.v9-adviser-head{margin:6px 0 10px;color:#d7c39a}';document.head.appendChild(style);
 })();

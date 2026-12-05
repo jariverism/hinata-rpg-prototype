@@ -103,7 +103,7 @@ function decorateBattle(){
 function decorateCards(){
  if(!state?.rogue||state.battle)return;for(const el of document.querySelectorAll('.officer')){const name=el.querySelector('b')?.textContent?.trim(),o=officer(name);if(!o)continue;el.querySelectorAll('.v10-traits').forEach(x=>x.remove());const ts=(o.rogueTraits||[]).map(x=>typeof x==='string'?TRAITS[x]:x).filter(Boolean);if(!ts.length)continue;const d=document.createElement('div');d.className='v10-traits';d.innerHTML=`秘伝：${ts.map(t=>`<span title="${t.desc||TRAITS[t.id]?.desc||''}">${t.name||TRAITS[t.id]?.name||t.id}</span>`).join(' ')}`;el.querySelector('div')?.appendChild(d)}
 }
-function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent='Prototype 0.10';const b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent='能力Engine v8 / 登用・秘伝 v10'}
+function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.10';const b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v8 / 登用・秘伝 v10'}
 const prevRender=window.render;
 window.render=function(){if(state?.rogue&&!state.battle)applyDomesticRefresh();const r=prevRender.apply(this,arguments);try{if(state?.battle)decorateBattle();else decorateCards();mark();setTimeout(()=>{if(state?.battle)decorateBattle();else decorateCards();mark()},80)}catch(e){console.error('ROGUE v10 render:',e)}return r};
 setTimeout(()=>{try{if(state?.battle)decorateBattle();else decorateCards();mark()}catch(e){}},0);

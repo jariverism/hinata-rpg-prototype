@@ -98,7 +98,7 @@ function decorateCloneButton(){
 const prevBeginBattle=window.beginBattle;
 if(typeof prevBeginBattle==='function')window.beginBattle=function(){const r=prevBeginBattle.apply(this,arguments);if(state?.rogue&&state?.battle){stripAutomaticClones(state.battle);setTimeout(()=>{try{window.render()}catch(e){}},0)}return r};
 
-function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent='Prototype 0.11';const b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent='能力Engine v8 / 共通助言・秘伝 v11'}
+function mark(){const s=document.querySelector('header h1 small');if(s)s.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.11';const b=document.getElementById('rogueStatEngineBadge');if(b)b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v8 / 共通助言・秘伝 v11'}
 window.HINATA_ROGUE_FIX_V11_API={successChance,rollRecruit,sharedAdvice,stripAutomaticClones,spawnClone,freeCloneCell,showConversion};
 if(typeof document==='undefined')return;
 window.hire=rogueHireV11;

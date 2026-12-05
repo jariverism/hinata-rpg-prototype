@@ -38,4 +38,10 @@ assert(!src.includes('new MutationObserver'),'start screen must not use self-tri
 assert(src.includes('overflow-y:auto!important'),'mobile vertical scroll guard missing');
 assert(src.includes('padding-bottom:calc(240px + env(safe-area-inset-bottom))'),'mobile bottom scroll room missing');
 assert(src.includes('touch-action:pan-y!important'),'mobile touch scrolling guard missing');
+state.rogue.mode='endless';
+const previousModalCount=modals.length;
+window.showModal('<h2>ラン強化：旗揚げボーナス</h2><small>12月の最終決戦で通常攻撃＋15%</small>');
+assert.strictEqual(modals.length,previousModalCount+1,'reward mentioning final battle must remain visible');
+window.showModal('<h2>最終決戦：鄴</h2>');
+assert.strictEqual(modals.length,previousModalCount+1,'actual final battle modal must be suppressed');
 console.log('ROGUE v0.15 endless/mobile-start regression: PASS');

@@ -100,8 +100,8 @@ function rewriteCard(el,o){
 }
 function decorate(){if(!isRogue()||state.battle)return;for(const el of document.querySelectorAll('.officer')){const o=own().find(x=>el.textContent.includes(x.name));if(o)rewriteCard(el,o)}}
 function markVersion(){
- const small=document.querySelector('header h1 small');if(small)small.textContent='Prototype 0.6';
- let b=document.getElementById('rogueStatEngineBadge');if(!b){b=document.createElement('span');b.id='rogueStatEngineBadge';b.textContent='能力Engine v6';const h=document.querySelector('header>div');if(h)h.appendChild(b)}
+ const small=document.querySelector('header h1 small');if(small)small.textContent=document.documentElement?.dataset?.rogueRelease||'Prototype 0.6';
+ let b=document.getElementById('rogueStatEngineBadge');if(!b){b=document.createElement('span');b.id='rogueStatEngineBadge';b.textContent=document.documentElement?.dataset?.rogueBadge||'能力Engine v6';const h=document.querySelector('header>div');if(h)h.appendChild(b)}
 }
 function settle(){try{if(!isRogue())return;normalize();decorate();markVersion()}catch(e){console.error('ROGUE stat v6:',e)}}
 window.render=function(){
