@@ -45,7 +45,7 @@ function step(s){
  if(milestone||t===3||t===12)n.events.push({turn:t,headline,position:n.position});
  return n;
 }
-function title(s){const x=score(s);if(s.dome&&s.centers>=6&&x>=565)return'伝説の絶対的センター';if(s.dome)return'ドームの主役';if(s.redwhite&&s.centers>=4)return'国民的アイドル';if(s.centers>=4)return'不動のセンター';if(s.centers>=1)return'夢を掴んだセンター';if(s.solo>=2)return'マルチタレント';if(s.selected>=5)return'選抜常連';if(s.selected>=1)return'選抜メンバー';if(s.route==='major')return'努力のアンダー';if(s.route==='local'&&x>=250)return'地元のスター';if(s.route==='local')return'ライブアイドル';if(x>=240)return'インディーズの星';return'夢を追い続けた人'}
+function title(s){const x=score(s);if(s.dome&&s.centers>=6&&x>=505)return'伝説の絶対的センター';if(s.dome)return'ドームの主役';if(s.redwhite&&s.centers>=4)return'国民的アイドル';if(s.centers>=4)return'不動のセンター';if(s.centers>=1)return'夢を掴んだセンター';if(s.solo>=2)return'マルチタレント';if(s.selected>=5)return'選抜常連';if(s.selected>=1)return'選抜メンバー';if(s.route==='major')return'努力のアンダー';if(s.route==='local'&&x>=250)return'地元のスター';if(s.route==='local')return'ライブアイドル';if(x>=240)return'インディーズの星';return'夢を追い続けた人'}
 function rank(s,cohort){const counts=cohort[s.turn]||[];let better=0,tie=0;const val=score(s);for(let i=val;i<counts.length;i++){if(i===val)tie=counts[i]||0;else better+=counts[i]||0}return clamp(1+better+Math.floor(tie/2),1,10000)}
 function simulate(seed,focus){let s=make(seed,'',focus);while(s.turn<12)s=step(s);return s}
 return{STATS,FOCUS,GROWTH,STAGES,make,step,score,total,grade,title,rank,simulate,rng};

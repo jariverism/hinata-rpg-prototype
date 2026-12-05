@@ -14,3 +14,9 @@ jobs:
         with:
           node-version: 22
       - run: node --check idol-slot/game.js && node --check idol-slot/engine.js && node idol-slot/test.cjs
+      - name: Install browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/idol-browser" --no-package-lock playwright@1.51.1
+          "$RUNNER_TEMP/idol-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Mobile browser smoke
+        run: NODE_PATH="$RUNNER_TEMP/idol-browser/node_modules" node idol-slot/browser_test.cjs
