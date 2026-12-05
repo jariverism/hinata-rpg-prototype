@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'),E=require('./engine.js'),vm=require('node:vm'),fs=require('node:fs');
+const ctx={window:{}};vm.runInNewContext(fs.readFileSync(__dirname+'/cohort.js','utf8'),ctx);const cohort=ctx.window.IDOL_COHORT;
+assert.equal(cohort.length,13);for(const c of cohort)assert.equal(c.reduce((a,b)=>a+b,0),10000);
+let rare=0,major=0,indie=0,centers=0,rush=0;const titles=new Set();
+for(let i=0;i<10000;i++){let s=E.make(i,'test',i%6);for(let t=1;t<=12;t++){const prior=s;const after=E.step(s);assert.equal(after.turn,t);assert.equal(after.last.delta.length,6);assert.equal(after.stats.length,6);assert(after.stats.every((v,j)=>v>=prior.stats[j]&&v<=100));assert.deepEqual(E.step(JSON.parse(JSON.stringify(prior))),after);assert(E.rank(after,cohort)>=1&&E.rank(after,cohort)<=10000);if(after.last.rushStarted)rush++;s=after}assert.equal(E.step(s),s);assert(s.centers<=s.selected);assert(s.selected<=9);if(s.dome)rare++;if(s.route==='major')major++;if(s.route==='indie')indie++;if(s.centers)centers++;titles.add(E.title(s))}
+assert(rare>0&&rare<1000);assert(major>0&&indie>0&&centers>0&&rush>0);assert(titles.size>=8);console.log('Idol Life: 10,000 complete careers, deterministic saves, cohort and limits PASS', {rare,major,indie,centers,rush,titles:titles.size});

@@ -4,6 +4,7 @@
 
 | ゲーム | 起動ページ | 開発資料 |
 |---|---|---|
+| アイドル人生スロット | [プレイ](https://jariverism.github.io/hinata-rpg-prototype/idol-slot/) | [仕様・テスト](idol-slot/README.md) |
 | 日向坂サクセス LOOP | [ルート](https://jariverism.github.io/hinata-rpg-prototype/) | ルートのHTML/JS |
 | 日向三國志 ROGUE | [ROGUE](https://jariverism.github.io/hinata-rpg-prototype/sangokushi/rogue/) | [仕様・テスト](sangokushi/rogue/README.md) |
 | 日向三國志 本編 | [本編](https://jariverism.github.io/hinata-rpg-prototype/sangokushi/v24/) | [資産管理](sangokushi/PROJECT.md) |

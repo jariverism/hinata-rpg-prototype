@@ -1,0 +1,16 @@
+name: Idol Life Slot regression
+on:
+  push:
+    paths: ['idol-slot/**', '.github/workflows/idol-slot.yml']
+  pull_request:
+    paths: ['idol-slot/**', '.github/workflows/idol-slot.yml']
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check idol-slot/game.js && node --check idol-slot/engine.js && node idol-slot/test.cjs
